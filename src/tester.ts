@@ -69,16 +69,16 @@ async function runCommand(
   });
 }
 
-function getLockFileName(packageManager: TestContext["packageManager"]): string {
+function getLockFileNames(packageManager: TestContext["packageManager"]): string[] {
   switch (packageManager) {
     case "npm":
-      return "package-lock.json";
+      return ["package-lock.json"];
     case "yarn":
-      return "yarn.lock";
+      return ["yarn.lock"];
     case "pnpm":
-      return "pnpm-lock.yaml";
+      return ["pnpm-lock.yaml"];
     case "bun":
-      return "bun.lock";
+      return ["bun.lock", "bun.lockb"];
   }
 }
 
@@ -145,11 +145,13 @@ export async function backupProjectState(
   // Backup package.json
   await cp(join(workDir, "package.json"), join(backupDir, "package.json"));
 
-  // Backup lock file if exists
-  const lockFile = getLockFileName(packageManager);
-  const lockPath = join(workDir, lockFile);
-  if (existsSync(lockPath)) {
-    await cp(lockPath, join(backupDir, lockFile));
+  // Backup lock files if they exist
+  const lockFiles = getLockFileNames(packageManager);
+  for (const lockFile of lockFiles) {
+    const lockPath = join(workDir, lockFile);
+    if (existsSync(lockPath)) {
+      await cp(lockPath, join(backupDir, lockFile));
+    }
   }
 
   return backupDir;
@@ -178,11 +180,13 @@ export async function restoreProjectState(
     await cp(packageJsonBackup, join(workDir, "package.json"));
   }
 
-  // Restore lock file
-  const lockFile = getLockFileName(packageManager);
-  const lockBackup = join(backupDir, lockFile);
-  if (existsSync(lockBackup)) {
-    await cp(lockBackup, join(workDir, lockFile));
+  // Restore lock files
+  const lockFiles = getLockFileNames(packageManager);
+  for (const lockFile of lockFiles) {
+    const lockBackup = join(backupDir, lockFile);
+    if (existsSync(lockBackup)) {
+      await cp(lockBackup, join(workDir, lockFile));
+    }
   }
 
   // Reinstall to restore node_modules to original state
@@ -229,16 +233,17 @@ export async function testVersion(
     // 2. Clean install if requested
     if (ctx.cleanInstall) {
       const nodeModulesPath = join(ctx.workDir, "node_modules");
-      const lockFilePath = join(
-        ctx.workDir,
-        getLockFileName(ctx.packageManager)
-      );
 
       if (existsSync(nodeModulesPath)) {
         await rm(nodeModulesPath, { recursive: true });
       }
-      if (existsSync(lockFilePath)) {
-        await rm(lockFilePath);
+
+      const lockFiles = getLockFileNames(ctx.packageManager);
+      for (const lockFile of lockFiles) {
+        const lockFilePath = join(ctx.workDir, lockFile);
+        if (existsSync(lockFilePath)) {
+          await rm(lockFilePath);
+        }
       }
     }
 
@@ -446,7 +451,7 @@ export async function cleanupIsolatedWorkDir(workDir: string): Promise<void> {
 export function detectPackageManager(
   workDir: string
 ): TestContext["packageManager"] {
-  if (existsSync(join(workDir, "bun.lock"))) return "bun";
+  if (existsSync(join(workDir, "bun.lock")) || existsSync(join(workDir, "bun.lockb"))) return "bun";
   if (existsSync(join(workDir, "pnpm-lock.yaml"))) return "pnpm";
   if (existsSync(join(workDir, "yarn.lock"))) return "yarn";
   return "npm";

@@ -7,7 +7,7 @@ It will use various heuristics to find the widest coverage possible for your pac
 It runs build/typecheck/tests to verify each version is working (so depends on the quality of your test suite).
 
 ```bash
-npx delaxer typescript
+bunx delaxer typescript
 ```
 
 ```bash
