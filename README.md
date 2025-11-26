@@ -124,6 +124,7 @@ Done.
 | `--no-clean-install`         |       |            | Don't clean node_modules between tests      |
 | `--popularity <weight>`      | `-p`  | `0.7`      | Weight for popularity vs coverage (0-1)     |
 | `--include-prerelease`       |       | `false`    | Include prerelease versions in testing      |
+| `--verbose`                  | `-v`  | `false`    | Print build/test/typecheck output           |
 | `--help`                     | `-h`  |            | Display help                                |
 | `--version`                  | `-V`  |            | Display version                             |
 

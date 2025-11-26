@@ -256,6 +256,10 @@ export async function testVersion(
       }
     );
 
+    if (ctx.verbose) {
+      printVerboseOutput("install", installResult);
+    }
+
     if (!installResult.success) {
       return {
         version,
@@ -278,6 +282,10 @@ export async function testVersion(
           timeout: ctx.timeout,
         }
       );
+
+      if (ctx.verbose) {
+        printVerboseOutput("typecheck", typecheckResult);
+      }
 
       if (!typecheckResult.success) {
         return {
@@ -305,6 +313,10 @@ export async function testVersion(
         }
       );
 
+      if (ctx.verbose) {
+        printVerboseOutput("build", buildResult);
+      }
+
       if (!buildResult.success) {
         return {
           version,
@@ -328,6 +340,10 @@ export async function testVersion(
       }
     );
 
+    if (ctx.verbose) {
+      printVerboseOutput("test", testResult);
+    }
+
     return {
       version,
       success: testResult.success,
@@ -350,6 +366,17 @@ export async function testVersion(
 function truncateError(error: string, maxLength: number = 500): string {
   if (error.length <= maxLength) return error;
   return error.slice(0, maxLength) + "... (truncated)";
+}
+
+function printVerboseOutput(stage: string, result: CommandResult): void {
+  console.log(`\n--- ${stage} output ---`);
+  if (result.stdout.trim()) {
+    console.log(result.stdout);
+  }
+  if (result.stderr.trim()) {
+    console.log(result.stderr);
+  }
+  console.log(`--- end ${stage} output ---\n`);
 }
 
 /**

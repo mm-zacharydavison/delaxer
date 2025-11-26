@@ -71,6 +71,8 @@ export interface TestContext {
   typecheckCommand?: string;
   /** Custom install command (optional) */
   installCommand?: string;
+  /** Print command output for debugging */
+  verbose: boolean;
 }
 
 /**
@@ -202,4 +204,6 @@ export interface CLIOptions {
   popularityWeight: number;
   /** Include prerelease versions */
   includePrerelease: boolean;
+  /** Print command output for debugging */
+  verbose: boolean;
 }

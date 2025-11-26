@@ -1,6 +1,6 @@
 {
   "name": "delaxer",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "author": {
     "name": "Zachary Davison",
     "email": "thingsdoer@gmail.com",
@@ -8,12 +8,23 @@
   },
   "description": "Find the widest compatible version range for an npm dependency.",
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "bin": {
-    "delaxer": "./src/index.ts"
+    "delaxer": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "start": "bun run src/index.ts",
-    "typecheck": "bun run --bun tsc --noEmit"
+    "build": "bun run --bun tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "bun run --bun tsc --noEmit",
+    "prepublishOnly": "bun run clean && bun run build"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
   },
   "devDependencies": {
     "@types/bun": "latest",

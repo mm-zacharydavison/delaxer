@@ -42,6 +42,7 @@ program
   .option("--no-clean-install", "don't clean node_modules between tests")
   .option("-p, --popularity <weight>", "popularity weight 0-1", "0.7")
   .option("--include-prerelease", "include prerelease versions", false)
+  .option("-v, --verbose", "print build/test/typecheck output", false)
   .action(async (packageName: string, opts) => {
     const options = buildOptions(packageName, opts);
     await run(options);
@@ -64,6 +65,7 @@ function buildOptions(packageName: string, opts: Record<string, unknown>): CLIOp
     cleanInstall: opts.cleanInstall as boolean,
     popularityWeight: parseFloat(opts.popularity as string),
     includePrerelease: opts.includePrerelease as boolean,
+    verbose: opts.verbose as boolean,
   };
 }
 
@@ -199,6 +201,7 @@ async function run(options: CLIOptions): Promise<void> {
     buildCommand: options.buildCommand,
     typecheckCommand: options.typecheckCommand,
     installCommand: options.installCommand,
+    verbose: options.verbose,
   };
 
   // Backup project state before testing
