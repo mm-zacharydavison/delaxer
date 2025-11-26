@@ -1,0 +1,14 @@
+node_modules/
+bun.lock
+
+# Backup files created during testing
+.delaxer-backup-*/
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

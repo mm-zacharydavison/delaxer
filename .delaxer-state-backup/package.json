@@ -1,0 +1,27 @@
+{
+  "name": "delaxer",
+  "version": "0.0.1",
+  "author": {
+    "name": "Zachary Davison",
+    "email": "thingsdoer@gmail.com",
+    "url": "http://zac.ooo"
+  },
+  "description": "Find the widest compatible version range for an npm dependency.",
+  "type": "module",
+  "bin": {
+    "delaxer": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "typecheck": "bun run --bun tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/semver": "^7.5.8",
+    "typescript": ">=5.0.3 <6.0.0"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "semver": "^7.6.0"
+  }
+}
